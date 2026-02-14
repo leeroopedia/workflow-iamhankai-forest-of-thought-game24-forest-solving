@@ -1,0 +1,30 @@
+# Game24 Forest-of-Thought Default Configuration
+
+# Model settings
+model:
+  backend: "llama3_8b"
+  model_path: "meta-llama/Meta-Llama-3-8B-Instruct"
+  task: "game24"
+  temperature: 0.7
+
+# Search settings
+search:
+  tree_num: 2                # Number of trees in the forest
+  method_select: "greedy"    # Selection method: "greedy" or "sample"
+  n_evaluate_sample: 5       # Number of evaluation samples per candidate
+  n_select_sample: 5         # Number of candidates to keep after selection
+  naive_run: false           # If true, use CoT baseline instead of BFS forest
+
+# Self-correction
+correction:
+  enabled: false             # Enable post-hoc self-correction of LLM proposals
+
+# Task settings
+task:
+  start_index: 0             # Start puzzle index (inclusive)
+  end_index: 96              # End puzzle index (exclusive)
+  prompt_sample: "standard"  # Prompt style: "standard" or "cot"
+
+# Output settings
+output:
+  log_dir: "./logs/game24"   # Directory for result logs
